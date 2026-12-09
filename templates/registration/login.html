@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Sign in · StagePass{% endblock %}
+{% block content %}
+<div class="auth-grid">
+<div class="auth-art"><img src="{% static 'tickets/stage-hero.svg' %}" alt="" width="540" height="410"><div><p class="eyebrow">YOUR PASS TO THE DOOR</p><h2>See you at<br>the show.</h2></div></div>
+<section class="surface pad auth"><p class="eyebrow">WELCOME BACK</p><h1>Sign in</h1><p class="muted">Book events, open your passes, or manage your organizer desk.</p>
+<form method="post">{% csrf_token %}{% include "tickets/_fields.html" %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button primary wide">Sign in</button></form>
+<p>New to StagePass? <a href="{% url 'register' %}">Create an attendee account</a>.</p>
+</section>
+</div>
+{% endblock %}

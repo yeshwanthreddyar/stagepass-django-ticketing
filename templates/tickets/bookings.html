@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My tickets · StagePass{% endblock %}
+{% block content %}
+<header class="page-head"><p class="eyebrow">YOUR NIGHT OUT</p><h1>My tickets</h1><p>See your reservations, open your QR passes, and get ready for the door.</p></header>
+<div class="stack">
+{% for order in orders %}
+<article class="surface pad order">
+    <div><p class="eyebrow">ORDER {{ order.pk }}</p><h2>{{ order.event.title }}</h2><p>{{ order.event.starts_at|date:"j M Y · g:i A" }} IST · {{ order.quantity }} ticket{{ order.quantity|pluralize }}</p></div>
+    <a class="button outline" href="{% url 'booking-detail' order.pk %}">Open QR passes ↗</a>
+</article>
+{% empty %}<div class="empty"><span aria-hidden="true">◌</span><h2>No passes yet</h2><p>Reserve your first event and your passes will be waiting here.</p><a class="button primary" href="{% url 'event-list' %}#events">Discover events</a></div>{% endfor %}
+</div>
+{% endblock %}

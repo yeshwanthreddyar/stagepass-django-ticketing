@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT PLAN IS HERE</p>
+        <h1 id="hero-heading">Good nights<br>start <em>here.</em></h1>
+        <p>From intimate gigs to big ideas, find an event worth showing up for. Book in minutes and keep your QR pass ready at the door.</p>
+        <a class="button primary" href="#events">Explore events <span aria-hidden="true">↘</span></a>
+        <span class="hero-note">No real payments in this demo.</span>
+    </div>
+    <div class="hero-scene">
+        <img src="{% static 'tickets/stage-hero.svg' %}" alt="" class="hero-image" width="540" height="410">
+        <span class="scene-label"><span></span> STAGEPASS / 01</span>
+    </div>
+</section>
+<section id="events" class="section" aria-labelledby="events-heading">
+    <div class="section-head"><div><p class="eyebrow">THE LINEUP</p><h2 id="events-heading">Upcoming events</h2></div><p>Pick a date worth keeping.</p></div>
+    <nav class="filters" aria-label="Filter events by category">
+        <a href="{% url 'event-list' %}#events" {% if not category %}aria-current="true"{% endif %}>All events</a>
+        {% for key, label in categories %}<a href="?category={{ key }}#events" {% if category == key %}aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+    <div class="event-grid">
+    {% for event in events %}
+        <article class="event-card">
+            <div class="event-art {{ event.category }}">
+                <div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="date-tile" aria-label="{{ event.starts_at|date:'d F' }}"><b>{{ event.starts_at|date:'d' }}</b><span>{{ event.starts_at|date:'M' }}</span></div>
+            </div>
+            <div class="card-body">
+                <p class="eyebrow">{{ event.get_category_display }}</p>
+                <h3><a href="{% url 'event-detail' event.pk %}">{{ event.title }}</a></h3>
+                <p class="subline">{{ event.venue }} · {{ event.starts_at|date:"g:i A" }}</p>
+                <div class="card-foot">
+                    <strong>{% if event.price %}₹{{ event.price|floatformat:2 }}{% else %}Free{% endif %}</strong>
+                    <a href="{% url 'event-detail' event.pk %}" aria-label="Details for {{ event.title }}">View event <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty"><span aria-hidden="true">◌</span><h3>No upcoming events here yet</h3><p>Browse all categories, or check back when a new event is announced.</p><a class="button outline" href="{% url 'event-list' %}#events">Show all events</a></div>
+    {% endfor %}
+    </div>
+</section>
+{% endblock %}

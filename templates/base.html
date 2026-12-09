@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta 1#fff1e6">
+<title>{% block title %}StagePass · Make a night of it{% endblock %}</title>
+<link rel="icon" href="{% static 'tickets/icon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'tickets/stage.css' %}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="{% url 'event-list' %}"><img src="{% static 'tickets/icon.svg' %}" width="34" height="34" alt=""><span>Stage<span class="orange">Pass</span></span></a>
+    <div class="navlinks">
+        <a href="{% url 'event-list' %}"{% if request.resolver_match.url_name == 'event-list' %} aria-current="page"{% endif %}>Discover</a>
+        {% if user.is_authenticated %}<a href="{% url 'bookings' %}">My tickets</a>{% endif %}
+        {% if perms.tickets.add_event %}<a href="{% url 'organizer' %}">Organizer</a>{% endif %}
+    </div>
+    <div class="account">
+    {% if user.is_authenticated %}
+        <span class="identity" title="{{ user.username }}">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button outline small">Sign out</button></form>
+    {% else %}
+        <a class="login-link" href="{% url 'login' %}">Sign in</a><a class="button primary small reg-link" href="{% url 'register' %}">Join StagePass</a>
+    {% endif %}
+    </div>
+</nav>
+</header>
+<main id="main" class="wrap">
+{% if messages %}<div class="notices" aria-live="polite">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap footer"><span><strong>StagePass</strong> / A Django ticketing demo</span><span>Test payments only · Times in IST</span></footer>
+</body>
+</html>

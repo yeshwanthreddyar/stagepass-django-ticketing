@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Create event · StagePass{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'organizer' %}">← Organizer dashboard</a>
+<section class="surface pad editor"><p class="eyebrow">NEW LISTING</p><h1>Create an event</h1><p class="muted">Add the essentials. Published events will appear in Discover.</p>
+<form method="post">{% csrf_token %}{% include "tickets/_fields.html" %}<button class="button primary">Create event</button></form>
+</section>
+{% endblock %}

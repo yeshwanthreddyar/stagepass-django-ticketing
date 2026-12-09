@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} · StagePass{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'event-list' %}#events">← All events</a>
+<section class="detail-grid">
+<div class="surface">
+    <div class="detail-art event-art {{ event.category }}"><div class="card-art" aria-hidden="true"><i></i><i></i><i></i></div><div class="date-tile"><b>{{ event.starts_at|date:'d' }}</b><span>{{ event.starts_at|date:'M' }}</span></div></div>
+    <div class="pad">
+        <p class="eyebrow">{{ event.get_category_display }}</p><h1>{{ event.title }}</h1>
+        <p class="subline"><strong>{{ event.venue }}</strong> · {{ event.starts_at|date:"D, j M Y, g:i A" }} IST</p>
+        <div class="prose">{{ event.description|linebreaks }}</div>
+    </div>
+</div>
+<aside class="surface pad checkout">
+    <p class="eyebrow">RESERVE YOUR SPOT</p><h2>{% if event.price %}₹{{ event.price|floatformat:2 }}{% else %}Free{% endif %}</h2><p class="muted">Per person · {{ event.remaining }} remaining</p>
+    <p class="test-banner">Demo checkout. No card details and no actual charge.</p>
+    {% if event.bookable %}
+        {% if user.is_authenticated %}
+        <form method="post">{% csrf_token %}{% include "tickets/_fields.html" %}<button class="button primary wide">Reserve tickets</button></form>
+        {% else %}
+        <a class="button primary wide" href="{% url 'login' %}?next={% url 'event-detail' event.pk %}">Sign in to reserve</a>
+        {% endif %}
+    {% else %}
+        {% if form.errors %}{% include "tickets/_fields_errors.html" %}{% endif %}
+        <p class="notice warning">This event isn’t taking bookings right now.</p>
+    {% endif %}
+</aside>
+</section>
+{% endblock %}

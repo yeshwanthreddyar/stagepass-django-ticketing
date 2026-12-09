@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Check in attendee · StagePass{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'organizer' %}">← Organizer dashboard</a>
+<section class="surface pad editor"><p class="eyebrow">ENTRY VERIFICATION</p><h1>{{ ticket.booking.event.title }}</h1><p class="muted">Attendee: <strong>{{ ticket.booking.attendee.username }}</strong></p><p class="code left">{{ ticket.code }}</p>
+{% if ticket.checked_at %}
+<p class="notice warning">Already checked in on {{ ticket.checked_at|date:"j M Y · g:i A" }} IST. This pass cannot be used again.</p>
+{% else %}
+<p class="notice success">This pass is valid and has not been used.</p>
+<form method="post">{% csrf_token %}<button class="button primary">Record check-in</button></form>
+{% endif %}
+</section>
+{% endblock %}

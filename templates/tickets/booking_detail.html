@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Event passes · StagePass{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'bookings' %}">← My tickets</a>
+<header class="page-head compact"><p class="eyebrow">RESERVATION {{ order.pk }} · CONFIRMED</p><h1>{{ order.event.title }}</h1><p>{{ order.event.venue }} · {{ order.event.starts_at|date:"D, j M Y · g:i A" }} IST</p></header>
+<div class="test-banner receipt"><b>Simulated receipt · ₹{{ order.total|floatformat:2 }}</b><span>No money was collected. Ref: {{ order.payment.reference }}</span></div>
+<div class="pass-grid">
+{% for ticket in order.tickets.all %}
+<article class="surface pass">
+    <div class="pass-head"><p class="eyebrow">STAGEPASS · ADMIT ONE</p><h2>Pass {{ forloop.counter }}</h2><span class="badge {% if ticket.checked_at %}used{% endif %}">{% if ticket.checked_at %}Used{% else %}Ready{% endif %}</span></div>
+    <div class="pass-perf"></div>
+    <img class="qr" src="{% url 'qr-image' ticket.code %}" alt="QR entry pass {{ forloop.counter }}" width="210" height="210">
+    <p class="code">{{ ticket.code }}</p><p class="muted">Show this QR at check-in.</p>
+</article>
+{% endfor %}
+</div>
+{% endblock %}
